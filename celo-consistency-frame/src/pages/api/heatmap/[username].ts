@@ -1,6 +1,6 @@
 import { NextApiRequest, NextApiResponse } from 'next';
 import { fetchContributionData, fetchGitHubUserData, calculateStreakInfo } from '@/utils/githubUtils';
-import { generateContributionHeatmap } from '@/utils/imageUtils';
+import { generateEnhancedContributionHeatmap } from '@/utils/imageUtilsEnhanced';
 
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
   try {
@@ -15,7 +15,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     const contributionData = await fetchContributionData(username);
     
     // Generate the heatmap image
-    const imageBuffer = await generateContributionHeatmap(contributionData, userData);
+    const imageBuffer = await generateEnhancedContributionHeatmap(contributionData, userData);
     
     // Set the correct content type and send the image
     res.setHeader('Content-Type', 'image/png');

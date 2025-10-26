@@ -1,6 +1,6 @@
 import { NextApiRequest, NextApiResponse } from 'next';
 import { fetchContributionData, fetchGitHubUserData, calculateStreakInfo } from '@/utils/githubUtils';
-import { generateWeeklySummary } from '@/utils/imageUtils';
+import { generateEnhancedWeeklySummary } from '@/utils/imageUtilsEnhanced';
 
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
   try {
@@ -18,7 +18,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     const streakInfo = calculateStreakInfo(contributionData);
     
     // Generate the weekly summary image
-    const imageBuffer = await generateWeeklySummary(contributionData, userData, streakInfo);
+    const imageBuffer = await generateEnhancedWeeklySummary(contributionData, userData);
     
     // Set the correct content type and send the image
     res.setHeader('Content-Type', 'image/png');

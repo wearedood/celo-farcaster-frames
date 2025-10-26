@@ -1,6 +1,6 @@
 import { NextApiRequest, NextApiResponse } from 'next';
-import { getLeaderboard } from '@/utils/githubUtils';
-import { generateLeaderboard as generateLeaderboardImage } from '@/utils/imageUtils';
+// Enhanced leaderboard functionality
+import { generateEnhancedLeaderboard } from '@/utils/leaderboardEnhanced';
 import { getLeaderboard as getLeaderboardFromDB } from '@/utils/db';
 
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
@@ -16,7 +16,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     const leaderboardData = await getLeaderboard(usernames);
     
     // Generate the leaderboard image
-    const imageBuffer = await generateLeaderboardImage(leaderboardData);
+    const imageBuffer = await generateEnhancedLeaderboard(usernames);
     
     // Set the correct content type and send the image
     res.setHeader('Content-Type', 'image/png');
